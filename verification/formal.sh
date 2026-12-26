@@ -9,8 +9,8 @@ if grep -Enw 'sorry|admit|axiom|unsafe|native_decide|sorryAx|implemented_by|run_
   exit 1
 fi
 awk '/^theorem /{print $2}' Audit.lean > "$scratch/names"
-test "$(sort -u "$scratch/names" | wc -l)" -eq 38
-test "$(wc -l < "$scratch/names")" -eq 38
+test "$(sort -u "$scratch/names" | wc -l)" -eq 41
+test "$(wc -l < "$scratch/names")" -eq 41
 { echo 'import Audit'; sed 's/^/#print axioms Audit./' "$scratch/names"; } | cmp - Check.lean
 lake build > "$scratch/build" 2>&1 || { cat "$scratch/build" >&2; exit 1; }
 lake env lean Check.lean > "$scratch/report"
@@ -29,4 +29,4 @@ if lake env lean "$scratch/False.lean" > "$scratch/failure" 2>&1; then
   exit 1
 fi
 grep -q 'linarith failed' "$scratch/failure" || { cat "$scratch/failure" >&2; exit 1; }
-echo '38 Lean declarations checked. Positive control passed. Reversed BKB-SIN tail inequality rejected.'
+echo '41 Lean declarations checked. Positive control passed. Reversed BKB-SIN tail inequality rejected.'

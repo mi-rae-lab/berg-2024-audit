@@ -4,7 +4,7 @@ D2,Tables I–II,Linkage of traits,"Age, sex, distance, insertion depth, plan",5
 D3,II.D and III,Condition order,Six programs,Best 82/84 vs runner-up 61/84,"All 720 assignments, n=11",supported,Task-specific recoding would need evidence,Request codebook,results/table3.csv
 D4,III and Table III,Exclusion,Deepest insertion excluded,82/84 vs 17/84 labels at 11 vs 12,Unweighted means and sample SD,supported,Other analyses can use other samples,Report separate denominators,INDEPENDENT.md
 D5,III and Figs. 2–5,Graph denominators,All analyses exclude one,28 panels label 12,PMC JPEGs,different display,All cases may be shown for context,Identify analysis and display cohorts,SOURCES.md
-D6,Table III,Apical and IGES EasyQSMD SD,5.7 and 4.6,5.64819 and 4.54541,One-step rounding,minor difference,Double rounding produces both,Request unrounded summaries,results/precision.csv
+D6,Table III,Apical and IGES EasyQSMD SD,5.7 and 4.6,5.64819 and 4.54541,One-step rounding,minor difference,Double rounding produces both but changes two other SDs,Request unrounded summaries,results/precision.csv
 D7,II.E.5,Vowel scoring,36 trials,34 of 66 outside the grid,"0.05 pp tolerance, equal weights",scoring unclear,Averaging or item weights,Trial log and scoring rules,results/grid.csv
 D8,II.E.6,Consonant scoring,60 trials,31 of 66 outside the grid,"0.05 pp tolerance, equal weights",scoring unclear,Averaging or item weights,Trial log and scoring rules,results/grid.csv
 D9,III,Rating standardization,Z scores,Both file Z columns use all 72 rows,Sample SD,verified in file,Analysis could re-standardize,Request transformations,analysis/independent.R

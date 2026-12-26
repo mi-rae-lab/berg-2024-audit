@@ -36,4 +36,7 @@
 'Audit.consonantsTail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.vowelsTail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.qualityTail' depends on axioms: [propext, Classical.choice, Quot.sound]
-38 Lean declarations checked. Positive control passed. Reversed BKB-SIN tail inequality rejected.
+'Audit.tickBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.capEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.capTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+41 Lean declarations checked. Positive control passed. Reversed BKB-SIN tail inequality rejected.

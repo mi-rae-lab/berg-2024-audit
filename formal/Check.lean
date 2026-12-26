@@ -37,3 +37,6 @@ import Audit
 #print axioms Audit.consonantsTail
 #print axioms Audit.vowelsTail
 #print axioms Audit.qualityTail
+#print axioms Audit.tickBound
+#print axioms Audit.capEleven
+#print axioms Audit.capTwelve

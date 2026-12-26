@@ -55,6 +55,16 @@ python3 -BS verification/check_moments.py
 bash verification/formal.sh | cmp - verification/lean.txt
 ```
 
-The first command requires an exported `BERG_CSV` and checks the file hash, the complete 12 × 6 key grid and all 35 scaled sums after the exclusion. The second command can run without participant data. It builds the 38 theorems with Lean 4.36.0, checks the list of queries and each theorem's dependencies, then accepts the BKB-SIN tail above .05 and requires a failure when that inequality is reversed. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. See the [pinned dependencies](formal/lake-manifest.json).
+The first command requires an exported `BERG_CSV` and checks the file hash, the complete 12 × 6 key grid and all 35 scaled sums after the exclusion. The second command can run without participant data. It builds the 41 theorems with Lean 4.36.0, checks the list of queries and each theorem's dependencies, then accepts the BKB-SIN tail above .05 and requires a failure when that inequality is reversed. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. See the [pinned dependencies](formal/lake-manifest.json).
 
 Lean verifies the implications of the supplied constants and mathematical premises. File identity, the selection rule, correspondence to the authors' actual analysis, transcription from the published report and applicability of the reference distribution all remain external to the kernel. The checks give no evidence about author intent.
+
+## Extension for the BKB-SIN ceiling
+
+Three additional results in [Audit.lean](formal/Audit.lean) address one specific interpretation of the [full-blur score distribution](integrity/GRID.md). Suppose x is the nonnegative integer deficit in half-dB steps below 23.5 dB. Write S = Σ x and Q = Σ x². Converting the mean and sample SD into constraints on integers is a manual modeling step, independently checked by the [grid solver](integrity/grid.py).
+
+- The mean is 23.5 − S/(2n). Rounding to 23.3 implies 3n < 10S ≤ 5n with positive half-ties rounded up.
+- The sample variance is (nQ − S²)/(4n(n−1)). An SD rounding to 0.8 lies between 0.75 and 0.85. At n = 11 the lower bound gives 4(11Q−S²) ≥ 990. At n = 12 even the relaxed closed bounds give 297 ≤ 12Q−S² ≤ 381.48.
+- `tickBound` proves Q ≤ bS when every deficit is at most b. `capEleven` proves S = 5, Q = 25 and exactly one nonzero deficit under the stated integer inequalities. `capTwelve` proves inconsistency at 12 even with inclusive boundaries.
+
+This implication depends on the 23.5 ceiling. It does not apply to an upper limit of 26 for adult SNR loss. The [224 distributions under that reading](integrity/results/grid_bkb.csv) are counted computationally. The formal proof does not infer the scoring convention, data provenance, participant identity or actual trial responses.

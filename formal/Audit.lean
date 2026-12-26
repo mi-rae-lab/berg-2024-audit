@@ -393,5 +393,89 @@ theorem qualityTail : tail11 quality = 1 := by
   unfold tail11
   rw [qualityExact, abs_zero, div_self (by linarith [normalizer.1] : area 0 1 ≠ 0)]
 
+/-- Bound the sum of squares in a nonnegative capped panel. -/
+theorem tickBound {α : Type} (u : Finset α) (x : α → ℤ) (b : ℤ)
+    (pos : ∀ i, 0 ≤ x i) (bound : ∀ i ∈ u, x i ≤ b) :
+    ∑ i ∈ u, x i ^ 2 ≤ b * ∑ i ∈ u, x i := by
+  rw [mul_sum]
+  apply sum_le_sum
+  intro i hi
+  rw [pow_two]
+  exact mul_le_mul_of_nonneg_right (bound i hi) (pos i)
+
+/-- Half-dB deficits from 23.5. The mean window and lower SD cutoff suffice. -/
+theorem capEleven (x : Fin 11 → ℤ) (pos : ∀ i, 0 ≤ x i) (S Q : ℤ)
+    (total : ∑ i, x i = S) (squares : ∑ i, x i ^ 2 = Q)
+    (mean : 33 < 10*S ∧ 10*S ≤ 55) (sd : 990 ≤ 4*(11*Q - S^2)) :
+    S = 5 ∧ Q = 25 ∧ ∃ i, x i = 5 ∧ ∀ j, j ≠ i → x j = 0 := by
+  have top (i) : x i ≤ S := by
+    rw [← total]
+    exact single_le_sum (fun j _ => pos j) (mem_univ i)
+  have cap := tickBound univ x S pos (fun i _ => top i)
+  rw [total, squares] at cap
+  have h : S = 4 ∨ S = 5 := by omega
+  rcases h with h | h
+  · rw [h] at cap sd
+    omega
+  rw [h] at cap sd
+  refine ⟨h, by omega, ?_⟩
+  have big : ∃ i, 5 ≤ x i := by
+    by_contra! small
+    have bad := tickBound univ x 4 pos (fun i _ => by have := small i; omega)
+    rw [total, squares, h] at bad
+    omega
+  obtain ⟨i, hi⟩ := big
+  have eq : x i = 5 := by have := top i; omega
+  refine ⟨i, eq, ?_⟩
+  intro j hj
+  have rest : x j ≤ ∑ k ∈ univ.erase i, x k :=
+    single_le_sum (fun k _ => pos k) (mem_erase.mpr ⟨hj, mem_univ j⟩)
+  have add := sum_erase_add _ x (mem_univ i)
+  rw [total] at add
+  have := pos j
+  omega
+
+/-- No such histogram under the same cap with twelve listeners. -/
+theorem capTwelve (x : Fin 12 → ℤ) (pos : ∀ i, 0 ≤ x i) (S Q : ℤ)
+    (total : ∑ i, x i = S) (squares : ∑ i, x i ^ 2 = Q)
+    (mean : 36 ≤ 10*S ∧ 10*S ≤ 60)
+    (sd : 297 ≤ 12*Q - S^2 ∧ 100*(12*Q - S^2) ≤ 38148) : False := by
+  have top (i) : x i ≤ S := by
+    rw [← total]
+    exact single_le_sum (fun j _ => pos j) (mem_univ i)
+  have cap := tickBound univ x S pos (fun i _ => top i)
+  rw [total, squares] at cap
+  have h : S = 4 ∨ S = 5 ∨ S = 6 := by omega
+  rcases h with h | h | h
+  · rw [h] at cap sd
+    omega
+  · rw [h] at cap sd
+    omega
+  rw [h] at sd
+  have big : ∃ i, 5 ≤ x i := by
+    by_contra! small
+    have bad := tickBound univ x 4 pos (fun i _ => by have := small i; omega)
+    rw [total, squares, h] at bad
+    omega
+  obtain ⟨i, hi⟩ := big
+  have qi : x i ^ 2 ≤ Q := by
+    rw [← squares]
+    exact single_le_sum (f := fun j => x j ^ 2) (fun j _ => sq_nonneg _) (mem_univ i)
+  have eq : x i = 5 := by
+    have alt : x i = 5 ∨ x i = 6 := by have := top i; omega
+    rcases alt with r | r
+    · exact r
+    · rw [r] at qi
+      omega
+  have add := sum_erase_add _ x (mem_univ i)
+  rw [total, h, eq] at add
+  have bound (j) (hj : j ∈ univ.erase i) : x j ≤ 1 := by
+    have rest : x j ≤ ∑ k ∈ univ.erase i, x k := single_le_sum (fun k _ => pos k) hj
+    omega
+  have tailQ := tickBound (univ.erase i) x 1 pos bound
+  have allQ := sum_erase_add _ (fun k => x k ^ 2) (mem_univ i)
+  rw [squares, eq] at allQ
+  omega
+
 end
 end Audit

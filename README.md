@@ -10,6 +10,12 @@ A score-level audit of [Berg et al. (2024)](https://doi.org/10.1121/10.0034603) 
 
 The BKB-SIN **mean** improved by 1.77 dB. A paired test gives p = .029, rising to .202 after Holm adjustment over seven IGES comparisons. A random-intercept reconstruction gives p = .137, close to the paper's .146. That mean comparison cannot tell us which listeners improved most. [Figure C data](plates/C_BKBSIN.csv) · [Paired tests](results/paired.csv) · [Model estimates](results/models.csv)
 
+## Score integrity review
+
+The [extended audit](integrity/README.md) found no duplicate seven-score rows in 2,556 comparisons. Listener differences persist across programs. **The trial counts and scoring conventions need clarification.** Even allowing half a percentage point, 34 of 66 vowel scores and 31 of 66 consonant scores fall outside the stated equal-weight trial grids. Ten identical BKB-SIN scores under full blurring follow necessarily from the printed mean and SD if 23.5 is the upper limit. The adult loss interpretation has a different upper limit. These checks cannot determine how the records originated.
+
+[Scoring evidence](integrity/MEASUREMENT.md) · [Exact tests](integrity/GRID.md) · [Duplicates and covariance](integrity/PANEL.md) · [Simulation](integrity/MODELS.md) · [Impact on estimates](integrity/SCORING.md) · [Figure](integrity/results/overview.png)
+
 ## Seven post hoc correlations
 
 Section III specifies baseline minus all blurred and IGES minus baseline. Each row uses the same 11 listeners and one pair of differences per listener. Intervals are approximate 95% Fisher intervals. The Holm column adjusts the recomputed two-sided Pearson p values as a family of seven. The last column uses every labelled assignment of the 11 listeners, with no multiplicity adjustment.
@@ -32,7 +38,7 @@ For lower-is-better thresholds, a greater loss makes baseline minus all blurred 
 
 | Evidence | Audit finding |
 |---|---|
-| Score mapping | 42/42 means and 40/42 SDs match Table III. Double rounding explains both SD exceptions. All 28 panels in Figs. 2–5 label 12 listeners. This leaves the sample for specific tests uncertain. |
+| Score mapping | 42/42 means and 40/42 SDs match Table III. Double rounding can reproduce each SD exception but creates two others if applied uniformly. All 28 panels in Figs. 2–5 label 12 listeners. This leaves the sample for specific tests uncertain. |
 | Regional effects | Vowel versus consonant changes differ between apical and basal and between middle and basal blurring. The separate apical vowel p < .001 is hard to reconcile with the stated interval or the reconstructed models. |
 | Electrode selection | The EasyQSMD interaction with planned deactivations comes close to the reported estimate on a standardized predictor scale. It is sensitive to individual cases and the multiplicity family. |
 | Reporting | Two estimates in III.F–G fall outside their printed intervals under either reading of the second sign. The article also gives conflicting descriptions of regional sound quality. |
@@ -42,8 +48,8 @@ For lower-is-better thresholds, a greater loss makes baseline minus all blurred 
 
 - [Protocol and prior knowledge](PROTOCOL.md) · [Ten methodological precedents](PRECEDENTS.md) · [Sources and sample](SOURCES.md) · [Registration review](REGISTRATION.md)
 - [76 evidence records](claims.csv) · [Counterarguments](COUNTERREVIEW.md) · [Methods](METHODS.md) · [Independent R reconstruction](INDEPENDENT.md)
-- [Figure guide and chart tables](PLATES.md) · [Workbook guide](workbook/WORKBOOK.md) · [38 Lean theorems and their limits](PROOFS.md)
-- [Verification guide](REPRODUCIBILITY.md) · [Clean run](verification/clean.txt) · [Checksums](SHA256SUMS) · [References](references.bib)
+- [Figure guide and chart tables](PLATES.md) · [Workbook guide](workbook/WORKBOOK.md) · [41 Lean theorems and their limits](PROOFS.md)
+- [Verification guide](REPRODUCIBILITY.md) · [Original clean run](verification/clean.txt) · [Checksums](SHA256SUMS) · [References](references.bib)
 
 For an offline check with Python 3.12 or later, run `python3 -BS verify.py --core` in the repository root. The [full procedure](REPRODUCIBILITY.md) independently reads the external score file, compares Python and R, checks 35 exact Lean input sums, rebuilds the analysis and figures, and tests the proofs and workbook.
 

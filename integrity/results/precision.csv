@@ -1,0 +1,10 @@
+column,fields,missing,unique,integers,one_decimal,two_decimals,longer,max_places
+SRT,72,0,23,72,0,0,0,0
+VOWELS,72,0,26,16,9,47,0,2
+CONS,72,0,25,12,14,46,0,2
+BKBSIN,72,0,29,34,38,0,0,1
+QSMD,72,0,56,19,25,28,0,2
+SOUNDQUALITY,72,0,11,72,0,0,0,0
+DIFFICULTY,72,0,10,72,0,0,0,0
+ZSOUNDQUALITY,72,0,11,0,0,0,72,16
+ZDIFFICULTY,72,0,10,0,0,0,72,16

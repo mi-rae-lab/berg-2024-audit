@@ -1,0 +1,7 @@
+n,grid,multisets,min_mode_count,max_mode_count,multisets_with_10_or_more_tied
+11,released,224,3,10,1
+11,CI_loss,224,3,10,1
+11,SNR50,1,10,10,1
+12,released,422,3,10,3
+12,CI_loss,422,3,10,3
+12,SNR50,0,,,0

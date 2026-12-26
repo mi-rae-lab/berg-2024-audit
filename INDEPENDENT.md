@@ -17,7 +17,7 @@ From the repository root, set `BERG_CSV` to the external original CSV and run `R
 
 The file contains 12 complete sets of six conditions. Section III excludes the participant with the deepest insertion. The code checks that this is a single participant and evaluates the 11 retained cases first. The 12-person analysis is a sensitivity check. Codes 1–6 follow the order in II.D, from baseline through apical, middle, basal and all-channel blurring to IGES. The table strongly supports this mapping.
 
-Using raw means and sample SDs, **82 of 84** entries agree within a half-unit of the last decimal printed at n = 11, versus **17 of 84** at n = 12, allowing ties in either direction. All 42 means match at n = 11. The two exceptions are EasyQSMD SDs for apical blurring (5.64819 versus 5.7) and IGES (4.54541 versus 4.6). Double rounding via hundredths and then rounding half up gives both printed values. Perturbing each stored score by up to 0.005 can bridge the apical boundary. The maximum possible IGES SD at this precision is 4.54967, just short of 4.55.
+Using raw means and sample SDs, **82 of 84** entries agree within a half-unit of the last decimal printed at n = 11, versus **17 of 84** at n = 12, allowing ties in either direction. All 42 means match at n = 11. The two exceptions are EasyQSMD SDs for apical blurring (5.64819 versus 5.7) and IGES (4.54541 versus 4.6). Double rounding via hundredths and then rounding half up gives both printed values. The [uniform-rule check](integrity/GRID.md) identifies two other SDs that would then disagree. Perturbing each stored score by up to 0.005 can bridge the apical boundary. The maximum possible IGES SD at this precision is 4.54967, just short of 4.55.
 
 ## Section III.H
 

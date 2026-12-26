@@ -10,7 +10,7 @@ We tried all 120 ways of assigning three distinct condition codes to the roles B
 
 ## 2. Rounding and transformations can matter
 
-At ±0.25 dB per original BKB-SIN score the [outer bound](results/rounding.csv) is approximately [−.546, .237] after outward rounding. The displayed −.76 remains out of reach. At ±0.50 dB the bound becomes too broad to exclude it. We do not assume all uncertainty comes from rounding. Both Table III SD exceptions can be explained by half-up rounding at hundredths followed by tenths.
+At ±0.25 dB per original BKB-SIN score the [outer bound](results/rounding.csv) is approximately [−.546, .237] after outward rounding. The displayed −.76 remains out of reach. At ±0.50 dB the bound becomes too broad to exclude it. We do not assume all uncertainty comes from rounding. Half-up rounding at hundredths followed by tenths can explain each Table III SD exception individually. Applying it to every SD creates [two new exceptions](integrity/GRID.md).
 
 Standardizing each person's six observations **within that person for every task** yields [BKB-SIN r = −.871](results/within_person.csv). This demonstrates that another scoring rule can produce a strong negative relation. The rule uses the IGES outcome in both denominators, differs from the deposited global Z scores and is unspecified for thresholds. It fails to reproduce the printed pair. Within-person standardization of the two ratings gives −.480 and −.701. The two deposited global Z columns preserve their raw correlations exactly in principle.
 
