@@ -43,7 +43,7 @@ For lower-is-better thresholds, a greater loss makes baseline minus all blurred 
 - [Protocol and prior knowledge](PROTOCOL.md) · [Ten methodological precedents](PRECEDENTS.md) · [Sources and sample](SOURCES.md) · [Registration review](REGISTRATION.md)
 - [76 evidence records](claims.csv) · [Counterarguments](COUNTERREVIEW.md) · [Methods](METHODS.md) · [Independent R reconstruction](INDEPENDENT.md)
 - [Figure guide and chart tables](PLATES.md) · [Workbook guide](workbook/WORKBOOK.md) · [38 Lean theorems and their limits](PROOFS.md)
-- [Verification guide](REPRODUCIBILITY.md) · [Checksums](SHA256SUMS) · [References](references.bib)
+- [Verification guide](REPRODUCIBILITY.md) · [Clean run](verification/clean.txt) · [Checksums](SHA256SUMS) · [References](references.bib)
 
 For an offline check with Python 3.12 or later, run `python3 -BS verify.py --core` in the repository root. The [full procedure](REPRODUCIBILITY.md) independently reads the external score file, compares Python and R, checks 35 exact Lean input sums, rebuilds the analysis and figures, and tests the proofs and workbook.
 

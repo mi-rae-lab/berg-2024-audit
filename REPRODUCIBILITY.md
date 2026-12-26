@@ -67,3 +67,7 @@ Do not use `--manifest` when verifying a release. It is a maintainer action that
 ## Independence and limitations
 
 This audit was produced with OpenAI Codex, including parallel coding and critical review. Independent implementation here means separate code paths, direct CSV imports and separate transcription where documented. The programs share the same data and statistical questions. No independent human review, contact with the study authors, clinical validation or endorsement by the journal is implied. The [protocol](PROTOCOL.md) records prior exposure to the discrepancies and the [counterreview](COUNTERREVIEW.md) includes plausible explanations favorable to the paper. Corrected versions should retain the versioned evidence and explain which conclusions changed.
+
+## Reference clean run
+
+The [clean-clone transcript](verification/clean.txt) ends with the revision tested. That revision contains the analysis and deliverables before this transcript was attached. The run used a fresh checkout with no built Audit module, an empty home directory except for a font-cache directory, the shared toolchain and pinned mathlib cache, an external source directory and all three optional checks. Git object verification passed and the working tree remained clean. Attaching the transcript and updating its documentation and manifest do not change the numerical or formal artifacts.
