@@ -1,0 +1,9 @@
+Reference replay on Linux x86_64
+Core Python 3.12 with -BS
+Full CPython 3.14.4 with -B, packages in requirements.txt
+R 4.5.2, base and standard packages only
+Lean 4.36.0, 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib v4.36.0, fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5
+Bash, Git, standard GNU utilities, C.UTF-8, UTC, BLAS threads 1
+Workbook authoring only: Node.js 24.24.0 and @oai/artifact-tool 2.8.268

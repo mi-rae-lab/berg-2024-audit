@@ -1,0 +1,14 @@
+file,url,bytes,sha256_of_reference,test
+speech.csv,https://osf.io/download/56rfj/,6210,12e5319b4c31b07854dcf3688103b7fcffd8bac5cf0a1234049d2900f2adff3e,bytes
+archived.html,https://pmc.ncbi.nlm.nih.gov/articles/PMC11693204/,232220,644796c5611a9ec01161a30013bb7320a3b3a78e53e4f8be98c0067cfc428b01,content
+crossref.json,https://api.crossref.org/works/10.1121/10.0034603,24179,494eb085295781b7df75ce7f6c76f959fa7ce4905c0ac2088a130e009f277bd8,content
+osf.json,https://api.osf.io/v2/nodes/grhsu/files/osfstorage/,2268,32372195277afd04fa56950f078012c998eb0309203629495d0a469f67bc0f14,content
+versions.json,https://api.osf.io/v2/files/66045581eb56f001738a3c36/versions/,663,7a53bb3d08c83e405d309bb3f799902dbb5bfe1694b39be9d1d33185af9a9219,content
+fig1.jpg,https://cdn.ncbi.nlm.nih.gov/pmc/blobs/c452/11693204/29438c520bc1/JASMAN-000156-004289_1-g001.jpg,134134,8f51a4af216a2f1bd6416d758e6255934144031b3fc8ece0f85911dbf0c2f9f6,bytes
+fig2.jpg,https://cdn.ncbi.nlm.nih.gov/pmc/blobs/c452/11693204/43e9890bb7f2/JASMAN-000156-004289_1-g002.jpg,205739,fb175de731166280730ff8c2e92bf06d41060fa0c853a6a087d1bd2957e0998a,bytes
+fig3.jpg,https://cdn.ncbi.nlm.nih.gov/pmc/blobs/c452/11693204/1fc62c461eb0/JASMAN-000156-004289_1-g003.jpg,205333,c997a263684023a4377a7e02a628d796bad29bc6c837eb9813d64c93b1e8e329,bytes
+fig4.jpg,https://cdn.ncbi.nlm.nih.gov/pmc/blobs/c452/11693204/5a307a6a5e23/JASMAN-000156-004289_1-g004.jpg,212636,f48411bc805ad09e465909a24b9964c1881cb28e08eb6e164963c9c38a61ffe3,bytes
+fig5.jpg,https://cdn.ncbi.nlm.nih.gov/pmc/blobs/c452/11693204/57af019cc022/JASMAN-000156-004289_1-g005.jpg,182714,822aac1af28626ceeadfdbe6973602c0fb59b1d4cd13606d416fba70d3920fa1,bytes
+trial.json,https://clinicaltrials.gov/api/v2/studies/NCT03306082,8394,4143706d0673770a65432093be0617ee57c33869d029d1a5e1c1c1bfcfdbf182,content
+node.json,https://api.osf.io/v2/nodes/grhsu/,4298,45f567d102a1af9002b52c02484ba0a51ee6d4e546dfa68ab067aa2a0fa07261,content
+reg.json,https://api.osf.io/v2/nodes/grhsu/registrations/,128,337a5845bf62ccbe2bee6d47834c9d6317bc033ab935af60bc66d75c688ef71a,content

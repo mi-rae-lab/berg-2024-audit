@@ -1,0 +1,3 @@
+quantity,n,unit,method,value,lower,upper,p,Holm7,paper_r,paper_p,better,tied,worse
+mean benefit,11,dB SNR loss,paired t,1.77272727273,0.223455888372,3.32199865708,0.0288882314834,0.202217620384,,,9,1,1
+loss vs benefit,11,Pearson r,Fisher interval,-0.168336700101,-0.697752029749,0.480010215597,0.62076133204,1,-0.76,0.006,,,

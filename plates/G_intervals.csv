@@ -1,0 +1,5 @@
+measure,term,beta,lower,upper_as_set,p,condition,upper_reading,contains_beta
+SOUNDQUALITY,4,-6.61,-2.71,0.15,<0.001,Basal,0.15,0
+SOUNDQUALITY,4,-6.61,-2.71,0.15,<0.001,Basal,-0.15,0
+DIFFICULTY,5,6.79,-2.22,0.53,<0.001,All,0.53,0
+DIFFICULTY,5,6.79,-2.22,0.53,<0.001,All,-0.53,0

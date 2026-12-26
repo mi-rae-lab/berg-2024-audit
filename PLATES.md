@@ -1,0 +1,41 @@
+# Reading the nine audit figures
+
+[Download the nine-page vector PDF](plates/atlas.pdf) · [Study](https://doi.org/10.1121/10.0034603) · [Published text](https://pmc.ncbi.nlm.nih.gov/articles/PMC11693204/) · [OSF project](https://osf.io/grhsu/) · [Audit protocol](PROTOCOL.md)
+The 11-listener sample follows the exclusion in Section III. The paper’s Figures 2–5 label all 28 panels N = 12. The scale of the published coefficients in G remains unresolved. The containment check is unchanged by a common positive rescaling.
+
+**Start with C.** In the 11-listener analysis, mean BKB-SIN performance improved by 1.77 dB with image-guided electrode selection (IGES). The correlation between the loss under full blurring and benefit from IGES was −0.168. The published correlation was −0.76. These two questions use the same scores but require different calculations.
+
+| Figure | Question | Searchable PDF | Vector | 600 dpi | Chart data |
+|---|---|---|---|---|---|
+| A | Do the seven Pearson correlations agree? | [PDF](plates/A_correlations.pdf) | [SVG](plates/A_correlations.svg) | [PNG](plates/A_correlations.png) | [CSV](plates/A_correlations.csv) |
+| B | What changed with IGES? | [PDF](plates/B_IGES.pdf) | [SVG](plates/B_IGES.svg) | [PNG](plates/B_IGES.png) | [CSV](plates/B_IGES.csv) |
+| C | How do mean benefit and correlation differ for BKB-SIN? | [PDF](plates/C_BKBSIN.pdf) | [SVG](plates/C_BKBSIN.svg) | [PNG](plates/C_BKBSIN.png) | [CSV](plates/C_BKBSIN.csv) |
+| D | Could dropping one listener recover the reported correlations? | [PDF](plates/D_omissions.pdf) | [SVG](plates/D_omissions.svg) | [PNG](plates/D_omissions.png) | [CSV](plates/D_omissions.csv) |
+| E | What changed across all five comparisons with baseline? | [PDF](plates/E_changes.pdf) | [SVG](plates/E_changes.svg) | [PNG](plates/E_changes.png) | [CSV](plates/E_changes.csv) |
+| F | How does the recognition gap depend on the blurred region? | [PDF](plates/F_regions.pdf) | [SVG](plates/F_regions.svg) | [PNG](plates/F_regions.png) | [CSV](plates/F_regions.csv) |
+| G | Can another reading of the second limit explain two intervals? | [PDF](plates/G_intervals.pdf) | [SVG](plates/G_intervals.svg) | [PNG](plates/G_intervals.png) | [CSV](plates/G_intervals.csv) |
+| H | Can rounding explain each printed pair of r and p? | [PDF](plates/H_precision.pdf) | [SVG](plates/H_precision.svg) | [PNG](plates/H_precision.png) | [CSV](plates/H_precision.csv) |
+| I | How could a shared baseline affect the two noise tasks? | [PDF](plates/I_coupling.pdf) | [SVG](plates/I_coupling.svg) | [PNG](plates/I_coupling.png) | [CSV](plates/I_coupling.csv) |
+
+## Scores and direction
+
+Each listener contributes one observation to a given correlation or paired comparison. The main analysis follows the reported exclusion and uses 11 listeners. Figure D examines other subsets. Figure H tests the printed numbers alone. See the [input dictionary](data/README.md) for source labels, condition codes and units.
+
+Let B denote baseline, A the all-blurred condition and I the IGES program. Compute the correlation between B − A and I − B **within each task**. For vowels, consonants and sound quality, higher scores mean better performance. For spondee speech reception threshold (SRT), BKB-SIN, EasyQSMD and difficulty, lower scores mean better performance. Reversing both differences for the latter tasks preserves the correlation and makes the first difference a loss and the second a benefit. **A positive correlation would associate larger losses with larger benefits.** A correlation alone cannot validate an individual prediction rule.
+
+Figures B, C and E orient mean changes so that positive values favor the comparison program. In B and E, the chart tables retain the original program-minus-baseline difference as `delta` alongside `oriented_mean` and the corresponding limits. SNR means signal-to-noise ratio. A rating point, a percentage point and a decibel have distinct meanings. A value displayed as 0.00 can represent a small nonzero estimate.
+
+## Evidence and assumptions
+
+- **A and C** use the [correlation results](results/correlations.csv). Squares in A mark the published values for comparison. The approximate Fisher intervals use a standard error of 1/√(11 − 3) on the transformed scale. The conventional two-sided Pearson test uses 9 degrees of freedom. Small samples, bounded scores and influential observations limit nominal coverage. The paper and audit refer to the same study, so inclusion of a printed value in an interval does not test computational agreement.
+- **B, C and E** use the [paired contrasts](results/paired.csv). Intervals use the paired t distribution with 10 degrees of freedom. They are pointwise throughout. The displayed Holm adjustments apply separately to seven correlations, seven IGES comparisons or 35 program comparisons. Only SRT remains below 0.05 among the seven correlations. The BKB-SIN paired p rises from 0.029 to 0.202 across the seven IGES comparisons. In a balanced additive or mean-centered reconstruction both methods estimate the same mean change. The paired test uses the contrast’s own variance while the random-intercept fit pools residual variation across conditions.
+- **D** uses [single omissions](results/omissions.csv). There are 12 ways to retain 11 of 12 listeners and 11 ways to retain 10 of the main 11. Only the first search contributes to the hit count. A hit requires an absolute difference of at most 0.005 from the published r. The ranges are extrema over discrete subsets, with no probability interpretation.
+- **E** contrasts two-sided paired t tests with all 2,048 sign assignments of the 11 paired differences per contrast. The sign-flip reference requires exchangeability under sign reversal. Holm adjustment is separate by method. Ten t results and eight sign-flip results fall below 0.05. A lack of a symbol does not establish equivalence.
+- **F** uses [three paired interactions](results/regional.csv). For each listener, subtract consonant recognition from vowel recognition within each region. Subtract the second region's gap from the first. The gap is smaller under middle than basal blurring by 35.15 percentage points. This exploratory contrast compares two task scales and cannot isolate an anatomical mechanism.
+- **G** checks two [published coefficient labels](data/coefficients.csv). Keep the first limit fixed and allow either sign on the second. Both estimates remain outside their intervals under both readings. The check is conditional on a conventional centered interval. The original model output is needed to identify the intended numbers or a different method.
+- **H** uses [rounding bounds](results/display.csv). Transform both edges of the displayed absolute r ± 0.005 to conventional two-sided Pearson p values. A match requires any overlap with displayed p ± 0.0005 before formatting. At n = 11 only SRT and BKB-SIN fit. At n = 12 four other pairs fit. The vowel pair fits neither case. This diagnostic cannot identify the actual analysis sample.
+- **I** uses [covariance components](results/decomposition.csv) and [101 scenarios per curve](results/coupling.csv). Under independent additive baseline error with hypothetical variance h, add h to the covariance of the two differences and subtract h from each difference variance. The maximum h is the sample variance of the residual from regressing B on A and I with an intercept, using denominator 10. This keeps the implied covariance matrix positive semidefinite. The horizontal axis shows h divided by the observed variance of B. For BKB-SIN, zero is possible at 15.09%. For SRT, the required 58.15% exceeds the 43.95% boundary. These statements are conditional on the model and observed moments. Reliability remains unknown.
+
+## Rebuild
+
+Run `python -B analysis/atlas.py` from the repository root in the [pinned environment](requirements.txt) with the aggregate results present. The [renderer](analysis/atlas.py) reads only aggregate tables and published labels. It writes 37 files under `plates/`, including each chart's CSV. Pages measure 11 × 7.2 inches. The PDF embeds TrueType fonts, the SVG uses outlined glyphs with a title and description, and each PNG measures 6600 × 4320 pixels. All figures are original audit graphics.

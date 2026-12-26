@@ -1,0 +1,8 @@
+measure,label,unit,better,source,reported_r,reported_p
+SRT,Spondee SRT,dB SNR,lower,III.A,-0.80,0.003
+VOWELS,Vowels,percentage points,higher,III.B,-0.46,0.138
+CONS,Consonants,percentage points,higher,III.C,-0.26,0.424
+BKBSIN,BKB-SIN,dB SNR loss,lower,III.D,-0.76,0.006
+QSMD,EasyQSMD,dB,lower,III.E,-0.45,0.144
+SOUNDQUALITY,Sound quality,rating,higher,III.F,0.19,0.546
+DIFFICULTY,Difficulty,rating,lower,III.G,-0.13,0.690

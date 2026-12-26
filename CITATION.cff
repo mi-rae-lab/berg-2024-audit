@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the audit with its exact Git revision and cite Berg et al. and the original OSF project separately."
+title: "Does spectral blurring identify who benefits from electrode selection? A score-level audit of Berg et al. (2024)"
+type: software
+authors:
+  - name: mi-rae-lab
+repository-code: "https://github.com/mi-rae-lab/berg-2024-audit"
+date-released: 2026-12-26
+version: "1.0.0"

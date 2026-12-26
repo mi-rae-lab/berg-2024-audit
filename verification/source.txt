@@ -1,0 +1,4 @@
+Registry snapshot and OSF project relationship checked. Shared identifiers do not establish study identity.
+Crossref metadata, OSF listing, CSV version 1 and five PMC figure hashes verified.
+PMC III.A-H: 39 coefficient sets, 8 correlation pairs and 84 Table III labels verified.
+Tables I-II: 59/60 selected fields agree within half a display unit. One angle differs by 0.01 degree.

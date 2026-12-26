@@ -8,7 +8,7 @@ This is a post-publication investigation. The screening that motivated selection
 
 ## Estimands
 
-1. Verify the deposited CSV by SHA-256. Require complete unique person-by-condition keys. Infer the condition order from all 720 assignments against Table III. Study analysis excludes participant 12 as in §II. Keep its sensitivity analysis separate. Never commit the participant file.
+1. Verify the deposited CSV by SHA-256. Require complete unique person-by-condition keys. Infer the condition order from all 720 assignments against Table III. Study analysis excludes participant 12 as in the opening of §III. Keep its sensitivity analysis separate. Never commit the participant file.
 2. B represents baseline, A full spectral blurring and I the IGES condition. Recompute all seven Pearson correlations of B−A with I−B from the matched scores, with two-sided p values. Compare the published pairs with displayed precision. Check the scale of the two subjective ratings and possible pooled calculations. Treat the person as the independent unit. Report both strong results and failures to reproduce.
 3. Estimate separate within-person changes and distinguish a loss under blurring from a gain under IGES. Reconstruct models whose design is specified, state any extra assumptions, separate additive from moderated effects and test plausible alternatives. Check regression signs, interval centers, tests, scale and multiplicity. A difference from one working model does not identify the authors' implementation.
 4. Examine omissions, alternative definitions, common-baseline coupling, measurement error, validation and uncertainty. Additional searches, corrections and models are exploratory. Do not optimize a contrast and then treat its test as planned.
