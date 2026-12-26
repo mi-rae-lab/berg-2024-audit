@@ -1,6 +1,6 @@
 # What can the public Berg scores establish?
 
-[Study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11693204/) · [OSF project](https://osf.io/grhsu/) · [Retrospective protocol](PROTOCOL.md) · [Original analysis](../README.md) · [Reproduction](../REPRODUCIBILITY.md)
+[Study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11693204/) · [OSF project](https://osf.io/grhsu/) · [Retrospective protocol](PROTOCOL.md) · [Original analysis](../README.md) · [Reproduction](../REPRODUCIBILITY.md) · [Verified run](../verification/integrity.txt)
 
 **The score file gives no basis for attributing manipulation or random generation to the investigators.** There is a reproducible mismatch between several scores and the simplest reading of the stated scoring rules. There is also evidence of coherent repeated measurements. The public data stop at one score per listener, program and outcome. They cannot authenticate individual trials or identify how an unexplained value entered the file.
 

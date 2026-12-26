@@ -94,3 +94,7 @@ This audit was produced with OpenAI Codex, including parallel coding and critica
 ## Reference clean run for the original audit
 
 The [clean-clone transcript](verification/clean.txt) ends with the revision tested. That revision contains the analysis and deliverables before this transcript was attached. The run used a fresh checkout with no built Audit module, an empty home directory except for a font-cache directory, the shared toolchain and pinned mathlib cache, an external source directory and all three optional checks. Git object verification passed and the working tree remained clean. Attaching the transcript and updating its documentation and manifest do not change the numerical or formal artifacts.
+
+## Score integrity replay
+
+The [score integrity transcript](verification/integrity.txt) records a separate clean checkout of the extension with all four optional flags. Its tested revision precedes attachment of the transcript, documentation links and checksum update. The new 24 generated assets are separate from the original 37 results and 37 figure files.
